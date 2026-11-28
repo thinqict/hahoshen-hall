@@ -1,4 +1,7 @@
 <meta charset="utf-8">
+<script>window.APP_MODE='form'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1F4B">
 <title>הזמנת האולם · אבני החושן</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,6 +144,55 @@ textarea{min-height:60px;resize:vertical}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
 .team .box{gap:4px}
 .team .av{width:34px;height:34px;font-size:.9rem}
+/* ---- app modes: ?app=form (the page a customer gets) and ?app=staff (the team app, mobile first) ---- */
+.pane{display:flex;flex-direction:column;gap:14px}
+.bnav,.demo-lbl,.back{display:none}
+.kpi[data-go]{cursor:pointer}
+body.app-form,body.app-staff{padding:0}
+.app-form header.top,.app-form .tabs,.app-form .side,.app-form #view-s,.app-staff header.top,.app-staff .tabs,.app-staff #view-c,
+.app-form .tail,.app-staff .tail{display:none!important}
+.app-form .wrap,.app-staff .wrap{max-width:560px;gap:0}
+.app-form .phonewrap{display:block}
+.app-form .phone{width:100%;border:0;border-radius:0;box-shadow:none;min-height:100vh;min-height:100dvh}
+.app-form .ph-head{padding-top:max(14px,env(safe-area-inset-top))}
+.foot{display:none;text-align:center;font-size:.8rem;color:var(--muted);padding:6px 16px max(18px,env(safe-area-inset-bottom));margin:0}
+.app-form .foot{display:block}
+@media (min-width:600px){body.app-form{padding:24px 16px}.app-form .phone{border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(15,31,75,.12);min-height:0}}
+.app-staff #view-s>div{gap:12px;padding:0 12px calc(84px + env(safe-area-inset-bottom))}
+.app-staff .appbar{border-radius:0;margin:0 -12px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;gap:8px 10px}
+.app-staff .appbar .who{min-width:0}
+.app-staff .demo-lbl{display:block;width:100%;color:#9FAACB;font-size:.72rem;margin-bottom:-4px}
+.app-staff .people{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}
+.app-staff .people button{flex:none}
+.app-staff .pane:not(.on){display:none}
+.app-staff .kpis{grid-template-columns:1fr 1fr}
+.app-staff .kpi b{font-size:1.3rem}
+.app-staff .staff{grid-template-columns:1fr}
+.app-staff .staff.card-open #inqlist,.app-staff .staff:not(.card-open) #inqcard{display:none}
+.app-staff .back{display:inline-flex;align-self:flex-start}
+.app-staff .calbar h3{font-size:1rem}
+.app-staff .legend .tag{font-size:.72rem}
+.app-staff .actions .btn{flex:1 1 auto}
+.app-staff .row2{grid-template-columns:1fr}
+.app-staff .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;z-index:20;
+  background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(15,31,75,.08)}
+.bnav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.76rem;font-weight:600;color:var(--muted);position:relative}
+.bnav button:focus-visible{outline:2px solid var(--sky)}
+.bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.bnav button[aria-current="page"]{color:var(--ink)}
+.bnav button[aria-current="page"] svg{stroke:var(--burgundy)}
+.bnav .badge{position:absolute;top:4px;inset-inline-end:calc(50% - 22px);background:var(--burgundy);color:#fff;font-size:.68rem;border-radius:99px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.bnav .badge:empty{display:none}
+/* agenda: the week as a list of days (phones, and the staff app) */
+.agenda{display:flex;flex-direction:column;min-width:0}
+.agenda .day{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:9px 10px;border-bottom:1px solid var(--line)}
+.agenda .day:last-child{border-bottom:0}
+.agenda .dh{font-weight:700;line-height:1.25;font-size:.9rem}
+.agenda .dh small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.agenda .its{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.86rem}
+.agenda .sl2{display:inline-block;font-size:.7rem;font-weight:700;opacity:.8;margin-inline-end:6px}
+.agenda .free{color:var(--muted);font-size:.85rem}
+.agenda .ev{padding:4px 8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -233,6 +285,7 @@ textarea{min-height:60px;resize:vertical}
           <button class="btn" type="submit">שליחת הבקשה</button>
           <div id="cres" aria-live="polite"></div>
         </form>
+        <p class="foot">קהילת אבני החושן · מרכז תורני פתאל</p>
       </div>
       <div class="side">
         <div class="box">
@@ -259,21 +312,24 @@ textarea{min-height:60px;resize:vertical}
       <div class="appbar">
         <span class="logo sm"><img src="logo.png" alt="קהילת אבני החושן"></span>
         <div class="who"><b id="who-name"></b><small id="who-role"></small></div>
-        <div class="people" id="people" role="group" aria-label="להציג את האפליקציה כפי שרואה אותה"></div>
+        <span class="demo-lbl">הדגמה · להציג כמו:</span><div class="people" id="people" role="group" aria-label="להציג את האפליקציה כפי שרואה אותה"></div>
       </div>
 
+      <div class="pane on" id="p-home">
       <div class="box">
         <h3 id="tasks-h">המשימות שלי</h3>
         <div class="tasks" id="tasks"></div>
       </div>
 
       <div class="kpis">
-        <div class="kpi" style="--c:var(--burgundy)"><b>2</b><span>פניות פתוחות</span></div>
-        <div class="kpi" style="--c:var(--mustard)"><b>1</b><span>ממתין לחתימה ומקדמה</span></div>
-        <div class="kpi" style="--c:var(--olive)"><b>5</b><span>אירועים השבוע</span></div>
+        <div class="kpi" style="--c:var(--burgundy)" data-go="inq"><b>2</b><span>פניות פתוחות</span></div>
+        <div class="kpi" style="--c:var(--mustard)" data-go="inq"><b>1</b><span>ממתין לחתימה ומקדמה</span></div>
+        <div class="kpi" style="--c:var(--olive)" data-go="cal"><b>5</b><span>אירועים השבוע</span></div>
         <div class="kpi" style="--c:var(--teal)"><b>₪3,700</b><span>יתרות פתוחות</span></div>
       </div>
+      </div>
 
+      <div class="pane" id="p-cal">
       <div class="calbar">
         <button class="btn ghost sm" type="button" id="wk-prev" aria-label="שבוע קודם">→</button>
         <h3 id="cal-h"></h3>
@@ -319,11 +375,16 @@ textarea{min-height:60px;resize:vertical}
         <p class="note">כל מה שנוסף כאן נכנס מיד לבדיקת הזמינות של הטופס למתעניין. אפשר לנסות: להוסיף אילוץ חוסם ואז לשלוח בקשה לאותו מועד.</p>
       </div>
 
-      <div class="staff">
+      </div>
+
+      <div class="pane" id="p-inq">
+      <div class="staff" id="staffgrid">
         <div class="inq" id="inqlist"></div>
         <div class="box" id="inqcard"></div>
       </div>
+      </div>
 
+      <div class="pane" id="p-send">
       <div class="box">
         <h3>שליחת הטופס למתעניין חדש</h3>
         <div class="row2" style="max-width:520px">
@@ -334,17 +395,24 @@ textarea{min-height:60px;resize:vertical}
         <div class="actions"><button class="btn gold sm" type="button" id="s-copy">העתקה לוואטסאפ</button><span class="small" id="s-copied"></span></div>
         <p class="note">בגרסה הראשונה הכפתור פותח את הוואטסאפ של מי ששולח, עם ההודעה כבר כתובה. שליחה אוטומטית לגמרי דורשת WhatsApp Business API: חשבון עסקי מאושר, ותשלום לכל הודעה.</p>
       </div>
+      </div>
     </div>
+    <nav class="bnav" id="bnav" aria-label="ניווט">
+      <button type="button" data-go="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>בית</button>
+      <button type="button" data-go="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>יומן</button>
+      <button type="button" data-go="inq"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>פניות<span class="badge" id="inq-badge"></span></button>
+      <button type="button" data-go="send"><svg viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7z"/><path d="M10 14l11-11"/></svg>שליחת טופס</button>
+    </nav>
   </div>
 </section>
 
-<section>
+<section class="tail">
   <h2>הצוות</h2>
   <p class="small">לכל אחד מהם תהיה האפליקציה. כל פנייה חדשה מגיעה לכולם, והמשימות שכל אחד רואה תלויות בתפקיד שלו.</p>
   <div class="team" id="team"></div>
 </section>
 
-<section>
+<section class="tail">
   <h2>התהליך</h2>
 <pre class="mermaid">
 flowchart TD
@@ -370,7 +438,7 @@ flowchart TD
 </pre>
 </section>
 
-<section>
+<section class="tail">
   <h2>מאחורי הקלעים: מה למדנו מהגיליון</h2>
   <div class="grid">
     <div class="box">
@@ -418,6 +486,9 @@ flowchart TD
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// window.APP_MODE is set by the published copies (index.html = form, staff.html = staff); ?app= works too
+const MODE=window.APP_MODE||new URLSearchParams(location.search).get('app')||'';
+if(MODE){document.body.classList.add('app-'+MODE);document.title=MODE==='staff'?'צוות האולם · אבני החושן':'בקשה לאירוע · אבני החושן';if(MODE==='staff')$('view-s').hidden=false}
 const SL={morning:'בוקר',noon:'צהריים',evening:'ערב',shabbat:'שבת'};
 const SPACES={small:['bm'],large:['bm','ez'],tent:['ohel'],lobby:['lobby'],pray:['tfila']};
 const SPN={bm:'בית מדרש',ez:'עזרת נשים',ohel:'אוהל',lobby:'מבואה',tfila:'אולם תפילה'};
@@ -516,6 +587,9 @@ $('f-gdate').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'')
   else{curIso=null;line.className='dayline';line.textContent=''}});
 $('f-gpick').addEventListener('change',e=>{if(e.target.value)setDate(e.target.value)});
 $('f-gpick').addEventListener('click',e=>{try{e.target.showPicker()}catch(x){}});
+if(MODE==='form'){['f-name','f-phone','f-notes'].forEach(id=>$(id).value='');$('f-name').placeholder='שם פרטי ומשפחה';$('f-phone').placeholder='05X-XXX-XXXX';
+  $('f-notes').placeholder='למשל: קריאה בתורה ואחר כך ארוחת בוקר';$('f-guests').value='';$('f-guests').placeholder='למשל 80';
+  document.querySelectorAll('#cform input[type=checkbox]').forEach(c=>c.checked=false)}
 if(HEF)setDate('2026-12-03');else{$('f-day').textContent='הדפדפן לא תומך בלוח העברי';}
 
 /* conflicts */
@@ -549,13 +623,14 @@ $('f-guests').addEventListener('input',upSpace);upSpace();
 $('cform').addEventListener('submit',e=>{e.preventDefault();
   const d=curIso,s=$('f-slot').value,sp=document.querySelector('input[name=space]:checked').value,box=$('cres');
   if(!d){box.innerHTML='<div class="result bad">צריך תאריך תקין בפורמט DD/MM/YYYY, או לבחור תאריך עברי.</div>';return}
+  if(MODE==='form'&&(!$('f-name').value.trim()||$('f-phone').value.replace(/\D/g,'').length<9)){box.innerHTML='<div class="result bad">צריך שם ומספר טלפון כדי שנוכל לחזור אליך.</div>';return}
   const h=hard(d,s,sp);
   if(h.length){const a=alts(d,s,sp);
     box.innerHTML='<div class="result bad"><b>המועד הזה כבר תפוס</b><span>'+fmt(pd(d))+' · '+heb(pd(d))+' · '+SL[s]+'. אפשר לבחור מועד אחר:</span><div class="alts">'+a.map(x=>'<button type="button" data-d="'+x+'">'+fmt(pd(x))+' · '+heb(pd(x))+'</button>').join('')+'</div></div>';
     box.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{setDate(b.dataset.d);box.innerHTML=''});return}
   const sf=soft(d,s,sp);
   box.innerHTML='<div class="result ok"><b>הפרטים נקלטו, נחזור אליך</b><span>'+fmt(pd(d))+' · '+heb(pd(d))+' · '+SL[s]+'. המועד שמור עבורך עד שנחזור אליך.</span></div>'+
-   (sf.length?'<p class="note" style="margin-top:8px">רק הצוות רואה את זה: באותו זמן יש '+sf.map(x=>x.t).join(', ')+'. הפנייה תסומן לתיאום.</p>':'');
+ (sf.length&&MODE!=='form'?'<p class="note" style="margin-top:8px">רק הצוות רואה את זה: באותו זמן יש '+sf.map(x=>x.t).join(', ')+'. הפנייה תסומן לתיאום.</p>':'');
 });
 
 /* staff */
@@ -569,17 +644,33 @@ function renderStaffHead(){const t=TEAM.find(x=>x.id===ME);$('who-name').textCon
 let WK=new Date(2026,11,6);
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const byTag=x=>x.by?' <span class="by">· ✚ '+x.by+'</span>':'';
-function renderCal(){let h='<div class="hd"></div>';
+const NARROW=matchMedia('(max-width:700px)');
+const useAgenda=()=>MODE==='staff'||NARROW.matches;
+NARROW.addEventListener&&NARROW.addEventListener('change',()=>renderCal());
+function cellItems(d,s,tagSlot){const ds=iso(d),next=iso(addD(d,1)),pre=tagSlot?'<span class="sl2">'+(s==='evening'&&d.getDay()===5?'ערב שבת':SL[s])+'</span>':'';let out=[];
+  EV.filter(e=>(e.d===ds&&e.s===s)||(e.s==='shabbat'&&e.d===ds&&d.getDay()===6&&s==='morning')||(e.s==='shabbat'&&d.getDay()===5&&next===e.d&&s==='evening'))
+    .forEach(e=>out.push('<span class="ev '+e.st+'">'+pre+(e.s==='shabbat'?'שבת · ':'')+(e.st==='x'?'אילוץ: ':'')+e.t+' <small>· '+spName(e.sp)+'</small>'+byTag(e)+'</span>'));
+  INQ.filter(q=>q.d===ds&&q.s===s).forEach(q=>out.push('<button type="button" class="ev n" data-q="'+q.id+'">'+pre+'פנייה: '+q.type+' · '+q.g+'</button>'));
+  anchorsOn(ds,s).forEach(a=>out.push('<span class="ev '+(a.lv==='hard'?'blk':'a')+'">'+pre+a.t+(a.ev>1?' <small>· שבוע כן שבוע לא</small>':'')+byTag(a)+'</span>'));
+  return out}
+function renderCal(){
+  if(useAgenda()){$('cal-h').textContent=dm(WK)+'–'+ddmm(addD(WK,6));let h='';
+    for(let i=0;i<7;i++){const d=addD(WK,i),p=H.fromIso[iso(d)];
+      const its=['morning','noon','evening'].reduce((a,s)=>a.concat(cellItems(d,s,true)),[]);
+      h+='<div class="day"><div class="dh">'+dayN[i]+'<small>'+dm(d)+'</small><small>'+(p?p.d+' '+p.m:'')+'</small></div><div class="its">'+(its.length?its.join(''):'<span class="free">פנוי</span>')+'</div></div>'}
+    $('cal').className='agenda';$('cal').innerHTML=h;$('cal').querySelectorAll('[data-q]').forEach(el=>el.onclick=()=>openInq(+el.dataset.q));return}
+  $('cal').className='cal';let h='<div class="hd"></div>';
   $('cal-h').textContent='יומן: '+dm(WK)+'–'+ddmm(addD(WK,6));
   for(let i=0;i<7;i++){const d=addD(WK,i),p=H.fromIso[iso(d)];h+='<div class="hd">'+dayN[i]+' '+dm(d)+'<small>'+(p?p.d+' '+p.m:'')+'</small></div>'}
   ['morning','noon','evening'].forEach(s=>{h+='<div class="sl">'+SL[s]+'</div>';
-    for(let i=0;i<7;i++){const d=addD(WK,i),ds=iso(d),next=iso(addD(d,1));let cell='';
-      EV.filter(e=>(e.d===ds&&e.s===s)||(e.s==='shabbat'&&e.d===ds&&d.getDay()===6&&s==='morning')||(e.s==='shabbat'&&d.getDay()===5&&next===e.d&&s==='evening'))
-        .forEach(e=>cell+='<span class="ev '+e.st+'">'+(e.s==='shabbat'?'שבת · ':'')+(e.st==='x'?'אילוץ: ':'')+e.t+' <small>· '+spName(e.sp)+'</small>'+byTag(e)+'</span>');
-      INQ.filter(q=>q.d===ds&&q.s===s).forEach(q=>cell+='<button type="button" class="ev n" data-q="'+q.id+'">פנייה: '+q.type+' · '+q.g+'</button>');
-      anchorsOn(ds,s).forEach(a=>cell+='<span class="ev '+(a.lv==='hard'?'blk':'a')+'">'+a.t+(a.ev>1?' <small>· שבוע כן שבוע לא</small>':'')+byTag(a)+'</span>');
-      h+='<div>'+cell+'</div>'}});
-  $('cal').innerHTML=h;$('cal').querySelectorAll('[data-q]').forEach(el=>el.onclick=()=>pick(+el.dataset.q))}
+    for(let i=0;i<7;i++)h+='<div>'+cellItems(addD(WK,i),s,false).join('')+'</div>'});
+  $('cal').innerHTML=h;$('cal').querySelectorAll('[data-q]').forEach(el=>el.onclick=()=>openInq(+el.dataset.q))}
+// staff app navigation: bottom bar panes, and inquiry list -> card -> back
+function go(p){document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+  document.querySelectorAll('#bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===p?'page':'false'));
+  if(p!=='inq')$('staffgrid').classList.remove('card-open');if(MODE==='staff')scrollTo(0,0)}
+function openInq(id){pick(id);$('staffgrid').classList.add('card-open');if(MODE==='staff')go('inq');else $('inqcard').scrollIntoView({block:'nearest'});$('staffgrid').classList.add('card-open')}
+document.querySelectorAll('#bnav button,.kpi[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('wk-prev').onclick=()=>{WK=addD(WK,-7);renderCal()};
 $('wk-next').onclick=()=>{WK=addD(WK,7);renderCal()};
 
@@ -649,7 +740,7 @@ $('a-add').onclick=()=>{const k=kind(),me=TEAM.find(x=>x.id===ME).n,t=$('a-t').v
 function renderList(sel){const L=$('inqlist');L.innerHTML='<h3>פניות פתוחות</h3>';
   INQ.forEach(q=>{const sf=soft(q.d,q.s,q.sp);const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',q.id===sel);b.dataset.q=q.id;
     b.innerHTML='<span style="display:flex;justify-content:space-between;gap:8px"><b>'+q.type+' · '+q.name+'</b><span class="tag '+(sf.length?'t-warn':'t-ok')+'">'+(sf.length?'צריך תיאום':'פנוי')+'</span></span><span class="small">'+fmt(pd(q.d))+' · '+heb(pd(q.d))+' · '+SL[q.s]+' · '+q.g+' איש · '+q.age+'</span>';
-    b.onclick=()=>pick(q.id);L.appendChild(b)})}
+    b.onclick=()=>openInq(q.id);L.appendChild(b)})}
 function pick(id){renderList(id);const q=INQ.find(x=>x.id===id);const sf=soft(q.d,q.s,q.sp);const hd=hard(q.d,q.s,q.sp);
   const base=PRICE[q.sp],disc=Math.round(base*(DISC[q.rel]||0)/10)*10,tot=base-disc,dep=Math.round(tot*.2/10)*10;
   const checks=[];
@@ -660,13 +751,14 @@ function pick(id){renderList(id);const q=INQ.find(x=>x.id===id);const sf=soft(q.
   if(q.tour)checks.push(['t-warn','!','ביקשו לראות את המקום → סיור עם איציק']);
   const msg='שלום '+q.name+', הבקשה ל'+q.type+' ב'+fmt(pd(q.d))+' ('+heb(pd(q.d))+') אושרה.\nמחיר: '+tot.toLocaleString('he-IL')+' ₪. מקדמה לשריון: '+dep.toLocaleString('he-IL')+' ₪.\nלחתימה על המזכר ולתשלום: https://example.org/b/7Q2K\nהמועד שמור עבורכם 72 שעות.\nקהילת אבני החושן';
   const talk=new Set(['meir']);sf.forEach(a=>{if(a.x)talk.add(a.x)});if(q.tour)talk.add('itzik');
-  $('inqcard').innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>'+q.type+' · '+q.name+'</h3><span class="small" dir="ltr">'+q.phone+'</span></div>'+
+  $('inqcard').innerHTML='<button type="button" class="btn ghost sm back" id="b-back">→ כל הפניות</button><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>'+q.type+' · '+q.name+'</h3><span class="small" dir="ltr">'+q.phone+'</span></div>'+
    '<p class="small">'+fmt(pd(q.d))+' · '+SL[q.s]+' מ-'+q.start+' · '+q.g+' איש · '+SPLBL[q.sp]+' · '+q.rel+' · "'+q.notes+'"</p>'+
    '<div style="display:flex;flex-direction:column;gap:6px">'+checks.map(c=>'<div class="check"><span class="tag '+c[0]+'">'+c[1]+'</span><span>'+c[2]+'</span></div>').join('')+'</div>'+
    '<div class="price"><span>'+SPLBL[q.sp]+'</span><span>'+base.toLocaleString('he-IL')+' ₪</span>'+(disc?'<span>הנחת '+q.rel+'</span><span>−'+disc.toLocaleString('he-IL')+' ₪</span>':'')+'<span class="tot">מחיר מוצע</span><span class="tot">'+tot.toLocaleString('he-IL')+' ₪</span><span>מקדמה (20%)</span><span>'+dep.toLocaleString('he-IL')+' ₪</span></div>'+
    '<p class="note">המחיר כאן הוא דוגמה עד שיהיה מחירון, ואחוזי ההנחה מומצאים. מאיר יכול לשנות כל מספר.</p>'+
    '<div class="actions"><button class="btn sm" type="button" id="b-ok">אישור ושליחת קישור</button><button class="btn ghost sm" type="button" id="b-talk">פתיחת דיון</button><button class="btn ghost sm" type="button" id="b-tour">סיור עם איציק</button><button class="btn ghost sm" type="button">להציע מועד אחר</button></div>'+
    '<div id="b-out"></div>';
+  $('b-back').onclick=()=>{$('staffgrid').classList.remove('card-open');scrollTo(0,0)};
   $('b-ok').onclick=()=>{$('b-out').innerHTML='<p class="lbl">ההודעה שתישלח בוואטסאפ:</p><div class="wa">'+msg+'</div><p class="note">אחרי החתימה ותשלום המקדמה האירוע עובר ל"מאושר" ונכתבת שורה בגיליון האירועים. איציק מקבל אותו לרשימת ההכנות.</p>'};
   $('b-talk').onclick=()=>{$('b-out').innerHTML='<p class="lbl">שרשור דיון על הפנייה, עם:</p><div class="chips">'+TEAM.map(t=>'<label><input type="checkbox"'+(talk.has(t.id)?' checked':'')+'>'+t.n+'</label>').join('')+'</div><p class="note">כל מי שמסומן מקבל התראה, וההחלטה נשמרת בפנייה.</p>'};
   $('b-tour').onclick=()=>{$('b-out').innerHTML='<p class="note">איציק מקבל משימה: לתאם סיור עם '+q.name+' ('+q.phone+') ולהציע להם מועדים.</p>'};
@@ -675,14 +767,14 @@ function waMsg(){const n=$('s-name').value.trim();$('s-msg').textContent='שלו
 $('s-name').addEventListener('input',waMsg);waMsg();
 $('s-copy').onclick=()=>{const t=$('s-msg').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('s-copied').textContent='הועתק').catch(()=>{const r=document.createRange();r.selectNodeContents($('s-msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('s-copied').textContent='הטקסט מסומן, אפשר להעתיק'})};
 $('team').innerHTML=TEAM.map(t=>'<div class="box">'+av(t)+'<b>'+t.n+'</b><span class="small">'+t.r+'</span></div>').join('');
-renderStaffHead();renderCal();renderList(1);pick(1);
+renderStaffHead();renderCal();renderList(1);pick(1);$('inq-badge').textContent=INQ.length;
 
 const tabs=[['tab-c','view-c'],['tab-s','view-s']];
 tabs.forEach(([t])=>$(t).onclick=()=>tabs.forEach(([t2,v2])=>{const on=t2===t;$(t2).setAttribute('aria-selected',on);$(v2).hidden=!on}));
 // URL options for screenshots and links: ?view=staff&me=eli&add=series&demo=taken|ok
 const Q=new URLSearchParams(location.search);
 if(Q.get('theme'))document.documentElement.dataset.theme=Q.get('theme');
-if(Q.get('view')==='staff')$('tab-s').click();
+if(Q.get('view')==='staff'){if(window.APP_MODE==='form')location.replace('staff.html');else if(!MODE)$('tab-s').click()}
 if(Q.get('me')&&TASKS[Q.get('me')]){ME=Q.get('me');renderStaffHead()}
 if(Q.get('add')&&DEF[Q.get('add')]){document.querySelector('input[name=ak][value='+Q.get('add')+']').checked=true;$('addbox').hidden=false;setKind(Q.get('add'))}
 if(Q.get('demo')==='ok'){setDate('2026-12-07');$('f-slot').value='evening';$('f-start').value='19:30'}
@@ -691,7 +783,7 @@ if(Q.get('seed')){['series','once','manual','comm'].forEach(k=>{document.querySe
     $('a-add').click();if(addForce)$('a-add').click()});$('addbox').hidden=true;$('a-msg').textContent='';WK=new Date(2026,11,6);renderCal();
   if(Q.get('add')){$('addbox').hidden=false;document.querySelector('input[name=ak][value='+Q.get('add')+']').checked=true;setKind(Q.get('add'))}}
 // ?shot=<part>: keep only that part of the page (used to make the images for the proposal PDF)
-const SHOTS={phone:['.phone'],staffhead:['.appbar','.appbar + .box','.kpis'],cal:['.calbar','.legend','#addbox','.tablewrap','#added'],
+const SHOTS={phone:['.phone'],staffhead:['.appbar','#p-home'],cal:['.calbar','.legend','#addbox','.tablewrap','#added'],app:['#view-s'],
   inq:['.staff'],wa:['#s-msg'],flow:['pre.mermaid'],team:['#team']};
 if(SHOTS[Q.get('shot')])window.addEventListener('load',function go(){
   if(Q.get('shot')==='flow'&&document.body.dataset.flow!=='ready'&&document.body.dataset.flow!=='failed'){setTimeout(go,100);return}
