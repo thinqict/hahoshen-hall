@@ -1,0 +1,710 @@
+<meta charset="utf-8">
+<title>הזמנת האולם · אבני החושן</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: logo header + mosaic band, then the two screens (applicant phone / staff app), then team, flow and background.
+   Palette sampled from the community logo mosaic: navy, mustard, burgundy, olive, teal, orange, purple, sky. */
+:root{
+  --navy:#0F1F4B; --mustard:#F2B84B; --burgundy:#7A2E35; --olive:#7E8B2A; --teal:#0B4D5A; --orange:#F08A3C; --purple:#5D4876; --sky:#6690CC;
+  --bg:#F5F4F0; --surface:#FFFFFF; --ink:#16203A; --muted:#5E6577; --line:#DEDBD2;
+  --accent:#0F1F4B; --accent-ink:#FFFFFF; --accent-soft:#E6E9F2; --hi:#F2B84B; --hi-soft:#FCF1DA; --eyebrow:#7A2E35;
+  --ok:#3F6E1E; --ok-soft:#E8F0DC; --warn:#9A5B00; --warn-soft:#FBEBD3; --bad:#8E2430; --bad-soft:#F7E1E2; --anchor:#ECEAE4;
+  --f-head:"Rubik","Assistant",system-ui,sans-serif; --f-body:"Assistant",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1430; --surface:#152046; --ink:#EEF0F6; --muted:#A3ABC2; --line:#26325C;
+  --accent:#F2B84B; --accent-ink:#0F1F4B; --accent-soft:#22305E; --hi:#F2B84B; --hi-soft:#3A3320; --eyebrow:#F2B84B;
+  --ok:#A9C77A; --ok-soft:#24361C; --warn:#F2B84B; --warn-soft:#3A3320; --bad:#F09BA2; --bad-soft:#40202A; --anchor:#1D2A55; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1430; --surface:#152046; --ink:#EEF0F6; --muted:#A3ABC2; --line:#26325C;
+  --accent:#F2B84B; --accent-ink:#0F1F4B; --accent-soft:#22305E; --hi:#F2B84B; --hi-soft:#3A3320; --eyebrow:#F2B84B;
+  --ok:#A9C77A; --ok-soft:#24361C; --warn:#F2B84B; --warn-soft:#3A3320; --bad:#F09BA2; --bad-soft:#40202A; --anchor:#1D2A55; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:1.9rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
+p{margin:0} .lead{color:var(--muted);max-width:70ch}
+.small{font-size:.9rem;color:var(--muted)}
+.logo{background:#FFFFFF;border-radius:10px;padding:6px 10px;display:inline-flex;align-items:center;flex:none}
+.logo img{display:block;height:64px;width:auto}
+.logo.sm{padding:4px 8px}.logo.sm img{height:40px}
+.mosaic{display:grid;grid-template-columns:3fr 1fr 2fr 1fr 4fr 1fr 2fr 1fr 3fr;height:8px;border-radius:4px;overflow:hidden}
+.mosaic i:nth-child(1){background:var(--navy)}.mosaic i:nth-child(2){background:var(--mustard)}.mosaic i:nth-child(3){background:var(--burgundy)}
+.mosaic i:nth-child(4){background:var(--sky)}.mosaic i:nth-child(5){background:var(--olive)}.mosaic i:nth-child(6){background:var(--orange)}
+.mosaic i:nth-child(7){background:var(--teal)}.mosaic i:nth-child(8){background:var(--purple)}.mosaic i:nth-child(9){background:var(--navy)}
+header.top{display:flex;flex-direction:column;gap:14px}
+header.top .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header.top .titles{display:flex;flex-direction:column;gap:4px;flex:1;min-width:min(260px,100%)}
+.eyebrow{font-size:.8rem;letter-spacing:.05em;color:var(--eyebrow);font-weight:700}
+section{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--ink);font-weight:600;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)} .t-warn{background:var(--warn-soft);color:var(--warn)} .t-bad{background:var(--bad-soft);color:var(--bad)} .t-gray{background:var(--anchor);color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:0}
+.note{font-size:.86rem;color:var(--muted);border-inline-start:3px solid var(--hi);padding-inline-start:10px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{font:600 1rem var(--f-body);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--hi)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.phonewrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(15,31,75,.12)}
+.ph-head{background:var(--navy);padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ph-head h3{color:#FFFFFF}
+.ph-head span.sub{color:#CBD3E6;font-size:.88rem}
+.phone form{padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 12px 14px;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+legend{font:700 .95rem var(--f-head);padding:0 6px;display:flex;align-items:center;gap:8px}
+legend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--hi);color:#0F1F4B;font-size:.8rem}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.lbl{font-weight:600;font-size:.9rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1.4fr 1.3fr;gap:6px}
+input,select,textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+select{padding-inline:6px}
+textarea{min-height:60px;resize:vertical}
+.gwrap{display:flex;gap:6px}
+.gwrap input[type=text]{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.iconbtn{flex:none;width:42px;border:1px solid var(--line);background:var(--bg);border-radius:8px;display:grid;place-items:center;position:relative;cursor:pointer}
+.iconbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
+.dayline{font-size:.86rem;color:var(--muted);min-height:1.2em}
+.dayline.err{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.88rem;cursor:pointer;background:var(--bg)}
+.chips label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.chips input{width:auto;margin:0;accent-color:#0F1F4B}
+.btn{font:700 1rem var(--f-body);border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:var(--accent-soft);color:var(--ink)} .btn.gold{background:var(--mustard);color:#0F1F4B} .btn.sm{font-size:.88rem;padding:6px 10px}
+.result{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.result.bad{background:var(--bad-soft);color:var(--bad)} .result.ok{background:var(--ok-soft);color:var(--ok)}
+.result .alts{display:flex;flex-wrap:wrap;gap:6px}
+.result .alts button{font:600 .85rem var(--f-body);border:1px solid currentColor;background:none;color:inherit;border-radius:99px;padding:2px 10px;cursor:pointer}
+.side{flex:1;min-width:min(280px,100%);display:flex;flex-direction:column;gap:12px}
+.appbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);border-radius:14px;padding:10px 14px}
+.appbar .who{color:#FFFFFF;display:flex;flex-direction:column;line-height:1.3;flex:1;min-width:180px}
+.appbar .who small{color:#CBD3E6}
+.people{display:flex;gap:6px;flex-wrap:wrap}
+.people button{font:600 .88rem var(--f-body);border:1px solid #3A4A78;background:transparent;color:#E5E9F4;border-radius:99px;padding:3px 10px 3px 4px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.people button[aria-pressed="true"]{background:var(--mustard);border-color:var(--mustard);color:#0F1F4B}
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:.72rem;font-weight:700;color:#FFFFFF;flex:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;border-top:4px solid var(--c,var(--navy))}
+.kpi b{font:700 1.5rem var(--f-head);display:block;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.85rem;color:var(--muted)}
+.tasks{display:flex;flex-direction:column;gap:6px}
+.task{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:.93rem}
+.task .tag{flex:none}
+.cal{display:grid;grid-template-columns:70px repeat(7,minmax(118px,1fr));min-width:900px;font-size:.82rem}
+.cal>div{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:4px;min-height:54px}
+.cal .hd{font-weight:700;background:var(--bg);min-height:auto}
+.cal .hd small{display:block;font-weight:400;color:var(--muted)}
+.cal .sl{font-weight:700;color:var(--muted);background:var(--bg)}
+.ev{border-radius:6px;padding:3px 6px;line-height:1.3}
+.ev.c{background:var(--accent-soft);color:var(--ink);border-inline-start:3px solid var(--hi)}
+.ev.h{background:var(--hi-soft);color:var(--warn);border:1px dashed currentColor}
+.ev.n{background:var(--bad-soft);color:var(--bad);border:1px dashed currentColor;cursor:pointer;font:inherit;text-align:right}
+.ev.a{background:var(--anchor);color:var(--muted)}
+.ev.blk{background:repeating-linear-gradient(135deg,var(--anchor) 0 6px,var(--surface) 6px 12px);color:var(--muted);font-weight:700}
+.ev.k{background:var(--ok-soft);color:var(--ok);border-inline-start:3px solid var(--olive)}
+.ev.x{background:var(--anchor);color:var(--muted);border:1px dashed currentColor}
+.ev .by{font-size:.72rem;opacity:.85;white-space:nowrap}
+.calbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.leg-k{background:var(--ok-soft);color:var(--ok)} .leg-blk{background:repeating-linear-gradient(135deg,var(--anchor) 0 5px,var(--surface) 5px 10px);color:var(--muted)}
+.addbox{border-color:var(--hi);border-width:2px}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:10px}
+.addgrid [hidden]{display:none}
+.added{display:flex;flex-direction:column;gap:6px}
+.added .row{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:8px;padding:6px 10px;font-size:.9rem}
+.added .row span.t{flex:1;min-width:0}
+.added .row button{all:unset;cursor:pointer;color:var(--muted);padding:0 6px;font-size:1rem}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:.9rem}
+.staff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+@media (max-width:820px){.staff{grid-template-columns:1fr}}
+.inq{display:flex;flex-direction:column;gap:8px}
+.inq button{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.inq button[aria-pressed="true"]{border-color:var(--hi);box-shadow:inset 0 0 0 1px var(--hi)}
+.inq button:focus-visible{outline:2px solid var(--sky)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.92rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.price{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums;font-size:.92rem}
+.price .tot{font-weight:700;border-top:1px solid var(--line);padding-top:4px}
+.wa{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.88rem;white-space:pre-wrap}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.team .box{gap:4px}
+.team .av{width:34px;height:34px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="row">
+    <span class="logo"><img src="logo.png" alt="קהילת אבני החושן · מרכז תורני פתאל"></span>
+    <div class="titles">
+      <span class="eyebrow">סקיצה · גרסה 2</span>
+      <h1>הזמנת האולם</h1>
+      <p class="lead">טופס למי שרוצה לערוך אירוע אצלנו, ואפליקציה שבה הצוות מנהל את הפניות עד החתימה והמקדמה. כל השמות, הטלפונים והאירועים במסכים מומצאים.</p>
+    </div>
+  </div>
+  <div class="mosaic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<section>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-c" aria-selected="true" aria-controls="view-c">הטופס למתעניין</button>
+    <button role="tab" id="tab-s" aria-selected="false" aria-controls="view-s">אפליקציית הצוות</button>
+  </div>
+
+  <div id="view-c" role="tabpanel" aria-labelledby="tab-c">
+    <div class="phonewrap">
+      <div class="phone">
+        <div class="ph-head">
+          <span class="logo sm"><img src="logo.png" alt="קהילת אבני החושן"></span>
+          <h3>בקשה לאירוע אצלנו</h3>
+          <span class="sub">ממלאים בשתי דקות, ואנחנו חוזרים אליכם</span>
+        </div>
+        <form id="cform" novalidate>
+          <fieldset>
+            <legend><b>1</b>פרטים מזהים</legend>
+            <div class="row2">
+              <div class="field"><label for="f-name">שם מלא</label><input id="f-name" value="נעמה לוי" autocomplete="name"></div>
+              <div class="field"><label for="f-phone">טלפון נייד</label><input id="f-phone" value="050-000-0000" inputmode="tel" dir="ltr" autocomplete="tel"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="f-mail">אימייל (לא חובה)</label><input id="f-mail" inputmode="email" dir="ltr" autocomplete="email"></div>
+              <div class="field"><label for="f-rel">קשר לקהילה</label>
+                <select id="f-rel"><option>לא חבר/ה בקהילה</option><option>חבר/ה בקהילה</option><option>משפחת מייסדים</option></select></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><b>2</b>האירוע והמועד</legend>
+            <div class="field"><label for="f-type">סוג האירוע</label>
+              <select id="f-type"><option>בר מצווה</option><option>בת מצווה</option><option>עלייה לתורה</option><option>ברית / בריתה</option><option>אזכרה</option><option>אירוסין / חלאקה</option><option>שבת חתן / שבת בר מצווה</option><option>שבע ברכות</option><option>הרצאה / כנס</option><option>אחר</option></select></div>
+            <div class="field"><label for="f-gdate">תאריך לועזי</label>
+              <div class="gwrap">
+                <input id="f-gdate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" value="03/12/2026" autocomplete="off">
+                <span class="iconbtn" title="בחירה מלוח שנה" aria-hidden="true">📅<input id="f-gpick" type="date" tabindex="-1"></span>
+              </div>
+            </div>
+            <div class="field"><span class="lbl" id="hlbl">תאריך עברי</span>
+              <div class="row3" role="group" aria-labelledby="hlbl">
+                <select id="f-hd" aria-label="יום בחודש"></select>
+                <select id="f-hm" aria-label="חודש"></select>
+                <select id="f-hy" aria-label="שנה"></select>
+              </div>
+              <span class="dayline" id="f-day" aria-live="polite"></span>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="f-slot">חלק היום</label>
+                <select id="f-slot"><option value="morning">בוקר</option><option value="noon">צהריים / אחה"צ</option><option value="evening">ערב</option><option value="shabbat">שבת (שישי בערב + שבת)</option></select></div>
+              <div class="field"><label for="f-start">משעה</label><input id="f-start" type="time" value="08:30"></div>
+            </div>
+            <div class="field"><label for="f-guests">מספר אורחים (בערך)</label><input id="f-guests" type="number" min="1" value="80"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend><b>3</b>מה צריך</legend>
+            <div class="field"><span class="lbl">מקום</span>
+              <div class="chips" id="f-space">
+                <label><input type="radio" name="space" value="small">בית מדרש (עד 40)</label>
+                <label><input type="radio" name="space" value="large" checked>אולם גדול (עד 200)</label>
+                <label><input type="radio" name="space" value="tent">אוהל ממוזג על הגג</label>
+                <label><input type="radio" name="space" value="lobby">מבואה ומרפסת</label>
+                <label><input type="radio" name="space" value="pray">רק תפילה / עלייה לתורה</label>
+              </div><span class="small" id="f-spacehint"></span>
+            </div>
+            <div class="field"><span class="lbl">תפילה</span>
+              <div class="chips"><label><input type="radio" name="minyan" checked>במניין של הקהילה</label><label><input type="radio" name="minyan">מניין נפרד שלנו</label><label><input type="radio" name="minyan">אין תפילה</label></div></div>
+            <div class="field"><span class="lbl">צריך גם</span>
+              <div class="chips"><label><input type="checkbox" checked>קייטרינג חיצוני</label><label><input type="checkbox">הגברה / מקרן</label></div></div>
+            <div class="field"><label for="f-notes">עוד משהו שכדאי שנדע</label><textarea id="f-notes">הילד קורא את הפרשה, אחר כך ארוחת בוקר</textarea></div>
+            <label class="small" style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" checked style="width:auto;margin-top:5px">אני מסכים/ה שהפרטים ישמשו את צוות הקהילה לטיפול בבקשה בלבד</label>
+          </fieldset>
+          <button class="btn" type="submit">שליחת הבקשה</button>
+          <div id="cres" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="side">
+        <div class="box">
+          <h3>לנסות</h3>
+          <p class="small">חמישי 03/12/2026 בבוקר באולם הגדול כבר תפוס בדוגמה. שלחו ותראו את השגיאה ואת המועדים החלופיים.</p>
+          <p class="small">אחר כך בחרו בתאריך העברי <b>כ״ז כסלו</b> (שני 07/12/2026) ובחלק היום "ערב". המועד פנוי, אבל באותו ערב יש שיעורים קבועים, ולכן הבקשה נקלטת והצוות מקבל אזהרה.</p>
+          <p class="small">התאריך הלועזי והעברי מתעדכנים זה מזה: מקלידים את הלועזי או בוחרים את העברי.</p>
+        </div>
+        <div class="box">
+          <h3>מה הטופס עושה בשקט</h3>
+          <ul class="small">
+            <li>משריין את המועד ברגע השליחה, כדי שאף אחד אחר לא יקבל אותו</li>
+            <li>מציע מקום לפי מספר האורחים</li>
+            <li>לא חושף מי הזמין מועד תפוס</li>
+            <li>לא מציג מחיר. מאיר קובע אותו אחרי האישור</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-s" role="tabpanel" aria-labelledby="tab-s" hidden>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="appbar">
+        <span class="logo sm"><img src="logo.png" alt="קהילת אבני החושן"></span>
+        <div class="who"><b id="who-name"></b><small id="who-role"></small></div>
+        <div class="people" id="people" role="group" aria-label="להציג את האפליקציה כפי שרואה אותה"></div>
+      </div>
+
+      <div class="box">
+        <h3 id="tasks-h">המשימות שלי</h3>
+        <div class="tasks" id="tasks"></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi" style="--c:var(--burgundy)"><b>2</b><span>פניות פתוחות</span></div>
+        <div class="kpi" style="--c:var(--mustard)"><b>1</b><span>ממתין לחתימה ומקדמה</span></div>
+        <div class="kpi" style="--c:var(--olive)"><b>5</b><span>אירועים השבוע</span></div>
+        <div class="kpi" style="--c:var(--teal)"><b>₪3,700</b><span>יתרות פתוחות</span></div>
+      </div>
+
+      <div class="calbar">
+        <button class="btn ghost sm" type="button" id="wk-prev" aria-label="שבוע קודם">→</button>
+        <h3 id="cal-h"></h3>
+        <button class="btn ghost sm" type="button" id="wk-next" aria-label="שבוע הבא">←</button>
+        <span style="flex:1"></span>
+        <button class="btn gold sm" type="button" id="add-open">+ הוספה ליומן</button>
+      </div>
+      <div class="legend"><span class="tag">מאושר</span><span class="tag t-warn">משוריין</span><span class="tag t-bad">פנייה חדשה</span><span class="tag leg-k">אירוע קהילתי</span><span class="tag leg-blk">חסום</span><span class="tag t-gray">שגרה / דורש תיאום</span></div>
+
+      <div class="box addbox" id="addbox" hidden>
+        <h3>הוספה ליומן</h3>
+        <div class="chips" id="add-kind" role="radiogroup" aria-label="מה מוסיפים">
+          <label><input type="radio" name="ak" value="manual" checked>אירוע שנסגר ידנית</label>
+          <label><input type="radio" name="ak" value="comm">אירוע קהילתי</label>
+          <label><input type="radio" name="ak" value="once">אילוץ חד-פעמי</label>
+          <label><input type="radio" name="ak" value="series">סדרה קבועה חדשה</label>
+        </div>
+        <p class="small" id="add-hint"></p>
+        <div class="addgrid">
+          <div class="field" data-k="manual comm once series"><label for="a-t">תיאור</label><input id="a-t"></div>
+          <div class="field" data-k="manual"><label for="a-who">מזמין</label><input id="a-who"></div>
+          <div class="field" data-k="manual comm once"><label for="a-d">תאריך</label><input id="a-d" class="dmy" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" dir="ltr" style="text-align:right"><span class="dayline" id="a-dl"></span></div>
+          <div class="field" data-k="series"><label for="a-w">יום בשבוע</label><select id="a-w"><option value="0">ראשון</option><option value="1">שני</option><option value="2">שלישי</option><option value="3">רביעי</option><option value="4">חמישי</option><option value="5">שישי</option></select></div>
+          <div class="field" data-k="manual comm once series"><label for="a-s">חלק היום</label><select id="a-s"><option value="morning">בוקר</option><option value="noon">צהריים / אחה"צ</option><option value="evening">ערב</option><option value="shabbat">שבת (שישי בערב + שבת)</option></select></div>
+          <div class="field" data-k="manual comm once series"><label for="a-sp">מקום</label><select id="a-sp"><option value="large">אולם גדול</option><option value="small">בית מדרש</option><option value="tent">אוהל</option><option value="lobby">מבואה ומרפסת</option><option value="pray">אולם תפילה</option><option value="*">כל המקום</option></select></div>
+          <div class="field" data-k="manual comm"><label for="a-g">אורחים</label><input id="a-g" type="number" min="1"></div>
+          <div class="field" data-k="manual"><label for="a-st">מצב</label><select id="a-st"><option value="c">סגור: נחתם ושולם</option><option value="h">משוריין: מחכה לחתימה או למקדמה</option></select></div>
+          <div class="field" data-k="manual"><label for="a-p">מחיר (₪)</label><input id="a-p" type="number" min="0" step="50"></div>
+          <div class="field" data-k="once series"><label for="a-lv">מה זה עושה להזמנות</label><select id="a-lv"><option value="hard">חוסם: המתעניין יקבל "תפוס"</option><option value="soft">דורש תיאום: הבקשה נקלטת עם אזהרה לצוות</option></select></div>
+          <div class="field" data-k="series"><label for="a-f">מתאריך</label><input id="a-f" class="dmy" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" dir="ltr" style="text-align:right"></div>
+          <div class="field" data-k="series"><label for="a-to">עד תאריך (לא חובה)</label><input id="a-to" class="dmy" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" dir="ltr" style="text-align:right"></div>
+          <div class="field" data-k="series"><label for="a-ev">תדירות</label><select id="a-ev"><option value="1">כל שבוע</option><option value="2">שבוע כן, שבוע לא</option></select></div>
+        </div>
+        <div id="a-warn"></div>
+        <div class="actions"><button class="btn sm" type="button" id="a-add">הוספה ליומן</button><button class="btn ghost sm" type="button" id="a-cancel">סגירה</button><span class="small" id="a-msg" aria-live="polite"></span></div>
+      </div>
+
+      <div class="tablewrap"><div class="cal" id="cal"></div></div>
+
+      <div class="box" id="added" hidden>
+        <h3>נוסף ידנית ליומן</h3>
+        <div class="added" id="added-list"></div>
+        <p class="note">כל מה שנוסף כאן נכנס מיד לבדיקת הזמינות של הטופס למתעניין. אפשר לנסות: להוסיף אילוץ חוסם ואז לשלוח בקשה לאותו מועד.</p>
+      </div>
+
+      <div class="staff">
+        <div class="inq" id="inqlist"></div>
+        <div class="box" id="inqcard"></div>
+      </div>
+
+      <div class="box">
+        <h3>שליחת הטופס למתעניין חדש</h3>
+        <div class="row2" style="max-width:520px">
+          <div class="field"><label for="s-phone">טלפון</label><input id="s-phone" value="052-000-0000" dir="ltr"></div>
+          <div class="field"><label for="s-name">שם (לא חובה)</label><input id="s-name" value="משפחת כהן"></div>
+        </div>
+        <div class="wa" id="s-msg"></div>
+        <div class="actions"><button class="btn gold sm" type="button" id="s-copy">העתקה לוואטסאפ</button><span class="small" id="s-copied"></span></div>
+        <p class="note">בגרסה הראשונה הכפתור פותח את הוואטסאפ של מי ששולח, עם ההודעה כבר כתובה. שליחה אוטומטית לגמרי דורשת WhatsApp Business API: חשבון עסקי מאושר, ותשלום לכל הודעה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>הצוות</h2>
+  <p class="small">לכל אחד מהם תהיה האפליקציה. כל פנייה חדשה מגיעה לכולם, והמשימות שכל אחד רואה תלויות בתפקיד שלו.</p>
+  <div class="team" id="team"></div>
+</section>
+
+<section>
+  <h2>התהליך</h2>
+<pre class="mermaid">
+flowchart TD
+  A[משה או מאיר שולחים קישור בוואטסאפ] --> B[מתעניין ממלא טופס]
+  B --> C{בדיקת זמינות<br>יום + חלק היום + מקום}
+  C -- תפוס / חסום --> D[שגיאה + מועדים חלופיים]
+  D --> B
+  C -- פנוי --> E["הפרטים נקלטו, נחזור אליך"]
+  E --> F[פנייה חדשה: התראה לכל הצוות]
+  F --> G[מאיר בודק: שיעורים מקבילים, ניקיון, מניין, מחיר]
+  G -- צריך סיור --> T[איציק מתאם סיור במקום]
+  T --> G
+  G -- חריג --> H[דיון עם אלי ועם מי שקשור]
+  H --> G
+  G -- דחייה או מועד אחר --> I[הודעה למתעניין]
+  G -- אישור --> J[מאיר משלים פרטים ומחיר]
+  J --> K[קישור למזמין: מזכר לחתימה + מקדמה]
+  K --> L[חתום ושולם: האירוע מאושר]
+  L --> M[שורה חדשה בגיליון האירועים]
+  L --> N[איציק: הכנות ליום האירוע + הזמנת ניקיון]
+  N --> P[מאיר: גביית היתרה אחרי האירוע]
+  Q[אירוע שנסגר בטלפון, אירוע קהילתי, אילוץ או סדרה] -- הוספה ידנית ליומן --> C
+</pre>
+</section>
+
+<section>
+  <h2>מאחורי הקלעים: מה למדנו מהגיליון</h2>
+  <div class="grid">
+    <div class="box">
+      <h3>המקומות</h3>
+      <ul>
+        <li><b>בית מדרש</b> (אולם קטן, עד כ-40)</li>
+        <li><b>אולם גדול</b>: בית מדרש + עזרת נשים, עד 200</li>
+        <li><b>אוהל ממוזג על הגג</b></li>
+        <li><b>מבואה ומרפסת</b>: כיבוד בעמידה, עגלת קפה</li>
+        <li><b>אולם התפילה</b>, חדר ייעוץ, חדר התארגנות והנקה</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>מה צריך לברר בכל אירוע</h3>
+      <ul>
+        <li>מניין: משתלבים במניין הקיים או מניין נפרד (לפעמים באוהל)</li>
+        <li>ניקיון: כלול, המזמינים מנקים, או שאיציק מזמין אחרי האירוע</li>
+        <li>הגברה ומקרן</li>
+        <li>קייטרינג חיצוני, פלטות לשבת</li>
+        <li>כסאות ושולחנות מהגג, מחיצה</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>השגרה הקבועה</h3>
+      <ul>
+        <li><b>ראשון בערב:</b> שיעור נשים 20:00</li>
+        <li><b>שני בערב:</b> משניות 20:45 · שיעור צורבא <span class="tag t-bad">רק בחריג</span></li>
+        <li><b>רביעי בערב:</b> שיעור אביקם, שיעור רווקים באוהל, שיעור נשים</li>
+        <li><b>חמישי:</b> בימ"ד ילדים באוהל 16:30–19:30, חיים זכו 21:00</li>
+        <li><b>שבת:</b> קידוש קהילתי, ולפעמים בלי אירועים נוספים</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>מתי מועד תפוס</h3>
+      <ul>
+        <li><span class="tag t-bad">חסום</span> יש אירוע מאושר או משוריין באותו יום, חלק יום ומקום, או שהיום סומן "בלי אירועים". המתעניין מקבל שגיאה ומועדים חלופיים</li>
+        <li><span class="tag t-warn">צריך תיאום</span> יש שיעור או תפילה קבועים באותו זמן. הבקשה נקלטת והצוות מקבל אזהרה</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const SL={morning:'בוקר',noon:'צהריים',evening:'ערב',shabbat:'שבת'};
+const SPACES={small:['bm'],large:['bm','ez'],tent:['ohel'],lobby:['lobby'],pray:['tfila']};
+const SPN={bm:'בית מדרש',ez:'עזרת נשים',ohel:'אוהל',lobby:'מבואה',tfila:'אולם תפילה'};
+const SPLBL={large:'אולם גדול',small:'בית מדרש',tent:'אוהל',lobby:'מבואה ומרפסת',pray:'תפילה'};
+const TEAM=[
+ {id:'meir',n:'מאיר',r:'מנכ"ל · מתאם וסוגר אירועים, גבייה',c:'#7A2E35'},
+ {id:'eli',n:'אלי',r:'נשיא · מכריע בחריגים',c:'#6690CC'},
+ {id:'moshe',n:'משה',r:'יד ימינו של מאיר · שיווק ופניות חדשות',c:'#6B7724'},
+ {id:'itzik',n:'איציק',r:'אב הבית · סיורים, ליווי אירועים, ניקיון',c:'#0B4D5A'},
+ {id:'yigal',n:'יגאל',r:'בק אופיס · ייעוץ ועזרה',c:'#5D4876'}
+];
+const TASKS={
+ meir:[['t-bad','לאשר','אירוסין · משפחת אברהם · שני 07/12 בערב (באותו ערב יש שיעורים)'],['t-bad','לאשר','ברית · משפחת מזרחי · חמישי 10/12 אחה"צ באוהל'],['t-warn','לעקוב','בת מצווה 08/12: קישור לחתימה נשלח לפני יומיים ועדיין לא נחתם'],['t-warn','לגבות','2 יתרות פתוחות, ₪3,700: ברית 06/12 (₪1,300) ובר מצווה 03/12 (₪2,400)']],
+ eli:[['t-bad','להכריע','בקשה לשני בערב, כשיש שיעור צורבא (רק בחריג): אירוסין, 120 איש'],['t-gray','לידיעה','3 אירועים אושרו השבוע, הכנסה צפויה ₪7,300']],
+ moshe:[['t-warn','לחזור','2 אנשים קיבלו קישור ולא מילאו (3 ימים)'],['t-gray','לשלוח','פנייה טלפונית חדשה: לשלוח קישור לטופס'],['t-gray','לידיעה','מאיפה הגיעו הפניות החודש: וואטסאפ 5, אתר 2, מפה לאוזן 3']],
+ itzik:[['t-warn','סיור','משפחת אברהם רוצים לראות את האולם: להציע מועד'],['t-gray','הכנה','חמישי 10/12 בבוקר: עלייה לתורה, בית מדרש, 40 איש'],['t-gray','הכנה','שבת 12/12: שבת חתן, להוריד 60 כיסאות מהגג ולפרוס מחיצה'],['t-bad','ניקיון','להזמין ניקיון לראשון 06/12 ב-13:00 (אחרי הברית)']],
+ yigal:[['t-gray','לבדוק','מקדמה של ₪500 התקבלה · ברית 06/12: להתאים לחשבון'],['t-gray','דוח','גבייה החודש: ₪6,200 התקבלו, ₪3,700 פתוחים אצל מאיר'],['t-gray','סנכרון','3 אירועים מאושרים נכתבו לגיליון האירועים']]
+};
+const EV=[
+ {d:'2026-12-03',s:'morning',sp:'large',t:'בר מצווה · 90 איש',st:'c'},
+ {d:'2026-12-01',s:'evening',sp:'small',t:'אזכרה · 30 איש',st:'h'},
+ {d:'2026-12-05',s:'shabbat',sp:'*',t:'קידוש קהילתי · בלי אירועים נוספים',st:'blk'},
+ {d:'2026-12-06',s:'morning',sp:'large',t:'ברית · 70 איש',st:'c'},
+ {d:'2026-12-08',s:'evening',sp:'large',t:'בת מצווה · 100 איש',st:'h'},
+ {d:'2026-12-10',s:'morning',sp:'small',t:'עלייה לתורה · 40',st:'c'},
+ {d:'2026-12-11',s:'morning',sp:'large',t:'בריתה · 60',st:'c'},
+ {d:'2026-12-12',s:'shabbat',sp:'large',t:'שבת חתן · 60',st:'c'},
+ {d:'2026-12-17',s:'morning',sp:'large',t:'בר מצווה · 120',st:'c'}
+];
+const ANCH=[
+ {w:0,s:'evening',sp:['bm'],t:'שיעור נשים 20:00'},
+ {w:1,s:'evening',sp:['bm'],t:'משניות 20:45–22:00'},
+ {w:1,s:'evening',sp:['bm','ez'],t:'שיעור צורבא · רק בחריג',x:'eli'},
+ {w:3,s:'evening',sp:['bm'],t:'שיעור אביקם'},
+ {w:3,s:'evening',sp:['ohel'],t:'שיעור רווקים באוהל'},
+ {w:4,s:'noon',sp:['ohel'],t:'בימ"ד ילדים באוהל 16:30–19:30'},
+ {w:4,s:'evening',sp:['bm'],t:'חיים זכו 21:00'}
+];
+const INQ=[
+ {id:1,name:'משפחת אברהם',phone:'054-000-0001',type:'אירוסין',d:'2026-12-07',s:'evening',sp:'large',g:120,rel:'חיצוני',start:'19:30',notes:'קייטרינג חיצוני, רוצים לראות את המקום קודם',age:'לפני 40 דקות',tour:true},
+ {id:2,name:'יוסי ודנה מזרחי',phone:'052-000-0002',type:'ברית',d:'2026-12-10',s:'noon',sp:'tent',g:50,rel:'חבר',start:'15:30',notes:'ברית אחה"צ, סעודה באוהל',age:'אתמול'}
+];
+const PRICE={large:2500,small:1800,tent:1800,lobby:1200,pray:0};
+const DISC={'חיצוני':0,'קהילה':.1,'חבר':.2,'מייסד':.3};
+
+/* dates */
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const ddmm=d=>dm(d)+'/'+d.getFullYear();
+const dayN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const fmt=d=>'יום '+dayN[d.getDay()]+' '+dm(d);
+let HEF=null;try{HEF=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
+function hp(d){if(!HEF)return null;const o={};HEF.formatToParts(d).forEach(p=>{if(p.type!=='literal')o[p.type]=p.value});
+  let m=o.month||'';if(m.length>2&&m.charAt(0)==='ב')m=m.slice(1);
+  let y=o.year||o.yearName||o.relatedYear||'',dd=o.day||'';
+  if(/^\d+$/.test(y))y=gem(+y%1000);if(/^\d+$/.test(dd))dd=gem(+dd);
+  return{y:y,m:m,d:dd}}
+// numbers as Hebrew letters (gematria): 15 = ט״ו, 787 = תשפ״ז
+function gem(n){const L=[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+  let s='';for(const[v,c]of L){while(n>=v){if(n===15){s+='טו';n=0;break}if(n===16){s+='טז';n=0;break}s+=c;n-=v}}
+  return s.length===1?s+'׳':s.slice(0,-1)+'״'+s.slice(-1)}
+const H={years:[],months:{},days:{},toIso:{},fromIso:{}};
+(function(){if(!HEF)return;let d=new Date(2025,8,1);const end=new Date(2029,8,30);
+  while(d<=end){const p=hp(d),k=iso(d);H.fromIso[k]=p;
+    if(!H.months[p.y]){H.years.push(p.y);H.months[p.y]=[]}
+    if(!H.months[p.y].includes(p.m))H.months[p.y].push(p.m);
+    const mk=p.y+'|'+p.m;(H.days[mk]=H.days[mk]||[]).push(p.d);H.toIso[mk+'|'+p.d]=k;
+    d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}})();
+const heb=d=>{const p=H.fromIso[iso(d)];return p?p.d+' '+p.m+' '+p.y:''};
+const opts=(sel,arr,val)=>{sel.innerHTML=arr.map(v=>'<option'+(v===val?' selected':'')+'>'+v+'</option>').join('')};
+let curIso=null;
+function setDate(k,from){
+  const line=$('f-day');
+  if(!H.fromIso[k]){curIso=null;line.textContent='אפשר להזמין רק בין ספטמבר 2025 לספטמבר 2029';line.className='dayline err';return}
+  curIso=k;const d=pd(k),p=H.fromIso[k];
+  if(from!=='g')$('f-gdate').value=ddmm(d);
+  if(from!=='h'){opts($('f-hy'),H.years,p.y);opts($('f-hm'),H.months[p.y],p.m);opts($('f-hd'),H.days[p.y+'|'+p.m],p.d)}
+  try{$('f-gpick').value=k}catch(e){}
+  line.className='dayline';line.textContent='יום '+dayN[d.getDay()]+' · '+p.d+' '+p.m+' '+p.y+' · '+ddmm(d);
+}
+function fromHeb(changed){const y=$('f-hy').value;let m=$('f-hm').value;
+  if(!H.months[y].includes(m)){const ad=H.months[y].find(x=>x==='אדר ב׳')||H.months[y].find(x=>x==='אדר');
+    m=(m.indexOf('אדר')===0&&ad)?ad:H.months[y][0]}
+  if(changed==='y')opts($('f-hm'),H.months[y],m);
+  const list=H.days[y+'|'+m];let dd=$('f-hd').value;if(!list.includes(dd))dd=list[list.length-1];
+  if(changed!=='d')opts($('f-hd'),list,dd);
+  setDate(H.toIso[y+'|'+m+'|'+dd],'h')}
+$('f-hy').addEventListener('change',()=>fromHeb('y'));
+$('f-hm').addEventListener('change',()=>fromHeb('m'));
+$('f-hd').addEventListener('change',()=>fromHeb('d'));
+$('f-gdate').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);
+  if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);
+  e.target.value=v;const m=v.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);const line=$('f-day');
+  if(m){const d=new Date(+m[3],+m[2]-1,+m[1]);if(d.getDate()===+m[1]&&d.getMonth()===+m[2]-1)setDate(iso(d),'g');else{curIso=null;line.textContent='אין תאריך כזה';line.className='dayline err'}}
+  else{curIso=null;line.className='dayline';line.textContent=''}});
+$('f-gpick').addEventListener('change',e=>{if(e.target.value)setDate(e.target.value)});
+$('f-gpick').addEventListener('click',e=>{try{e.target.showPicker()}catch(x){}});
+if(HEF)setDate('2026-12-03');else{$('f-day').textContent='הדפדפן לא תומך בלוח העברי';}
+
+/* conflicts */
+const ALLSP=['bm','ez','ohel','lobby','tfila'];
+const spArr=k=>Array.isArray(k)?k:k==='*'?ALLSP:SPACES[k];
+const overlap=(a,b)=>spArr(a).some(x=>spArr(b).includes(x));
+const spName=k=>k==='*'?'כל המקום':spArr(k).map(x=>SPN[x]).join('+');
+// recurring anchors on a given date: weekday, slot, optional from/to range, every week or every other week
+function anchorsOn(ds,s){const d=pd(ds),w=d.getDay();
+  return ANCH.filter(a=>a.w===w&&a.s===s&&(!a.from||ds>=a.from)&&(!a.to||ds<=a.to)&&
+    (!(a.ev>1)||Math.round((d-pd(a.from))/(7*864e5))%a.ev===0))}
+function sameSlot(d1,s1,d2,s2){
+  if(d1===d2&&s1===s2)return true;
+  if(s1!=='shabbat'&&s2!=='shabbat')return false;
+  const a=pd(d1),b=pd(d2);const[sd,od,os]=s1==='shabbat'?[a,b,s2]:[b,a,s1];
+  const sat=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()+((6-sd.getDay()+7)%7));
+  const fri=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()-1);
+  if(iso(od)===iso(sat))return true;
+  return iso(od)===iso(fri)&&(os==='evening'||os==='shabbat')}
+const hard=(d,s,sp)=>EV.filter(e=>e.st!=='x'&&sameSlot(e.d,e.s,d,s)&&overlap(e.sp,sp))
+  .concat(anchorsOn(d,s).filter(a=>a.lv==='hard'&&overlap(a.sp,sp)));
+function soft(d,s,sp){
+  return anchorsOn(d,s).filter(a=>a.lv!=='hard').map(a=>Object.assign({},a,{same:overlap(a.sp,sp)}))
+    .concat(EV.filter(e=>e.st==='x'&&sameSlot(e.d,e.s,d,s)).map(e=>({t:'אילוץ: '+e.t,same:overlap(e.sp,sp)})))}
+function alts(d,s,sp){const out=[];const x=pd(d);for(let i=1;i<40&&out.length<3;i++){const y=new Date(x.getFullYear(),x.getMonth(),x.getDate()+i);
+  if(s!=='shabbat'&&y.getDay()===6)continue;if(s==='shabbat'&&y.getDay()!==6)continue;if(!hard(iso(y),s,sp).length)out.push(iso(y))}return out}
+
+/* applicant */
+function upSpace(){const g=+$('f-guests').value||0;$('f-spacehint').textContent=g?('ל-'+g+' אורחים מתאים: '+(g<=40?'בית מדרש':g<=200?'אולם גדול':'כדאי לדבר איתנו לפני')):''}
+$('f-guests').addEventListener('input',upSpace);upSpace();
+$('cform').addEventListener('submit',e=>{e.preventDefault();
+  const d=curIso,s=$('f-slot').value,sp=document.querySelector('input[name=space]:checked').value,box=$('cres');
+  if(!d){box.innerHTML='<div class="result bad">צריך תאריך תקין בפורמט DD/MM/YYYY, או לבחור תאריך עברי.</div>';return}
+  const h=hard(d,s,sp);
+  if(h.length){const a=alts(d,s,sp);
+    box.innerHTML='<div class="result bad"><b>המועד הזה כבר תפוס</b><span>'+fmt(pd(d))+' · '+heb(pd(d))+' · '+SL[s]+'. אפשר לבחור מועד אחר:</span><div class="alts">'+a.map(x=>'<button type="button" data-d="'+x+'">'+fmt(pd(x))+' · '+heb(pd(x))+'</button>').join('')+'</div></div>';
+    box.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{setDate(b.dataset.d);box.innerHTML=''});return}
+  const sf=soft(d,s,sp);
+  box.innerHTML='<div class="result ok"><b>הפרטים נקלטו, נחזור אליך</b><span>'+fmt(pd(d))+' · '+heb(pd(d))+' · '+SL[s]+'. המועד שמור עבורך עד שנחזור אליך.</span></div>'+
+   (sf.length?'<p class="note" style="margin-top:8px">רק הצוות רואה את זה: באותו זמן יש '+sf.map(x=>x.t).join(', ')+'. הפנייה תסומן לתיאום.</p>':'');
+});
+
+/* staff */
+let ME='meir';
+const av=t=>'<span class="av" style="background:'+t.c+'">'+t.n.charAt(0)+'</span>';
+function renderStaffHead(){const t=TEAM.find(x=>x.id===ME);$('who-name').textContent='שלום '+t.n;$('who-role').textContent=t.r;
+  $('tasks-h').textContent='המשימות של '+t.n;
+  $('tasks').innerHTML=TASKS[ME].map(k=>'<div class="task"><span class="tag '+k[0]+'">'+k[1]+'</span><span>'+k[2]+'</span></div>').join('');
+  $('people').innerHTML=TEAM.map(p=>'<button type="button" data-p="'+p.id+'" aria-pressed="'+(p.id===ME)+'">'+av(p)+p.n+'</button>').join('');
+  $('people').querySelectorAll('button').forEach(b=>b.onclick=()=>{ME=b.dataset.p;renderStaffHead()})}
+let WK=new Date(2026,11,6);
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const byTag=x=>x.by?' <span class="by">· ✚ '+x.by+'</span>':'';
+function renderCal(){let h='<div class="hd"></div>';
+  $('cal-h').textContent='יומן: '+dm(WK)+'–'+ddmm(addD(WK,6));
+  for(let i=0;i<7;i++){const d=addD(WK,i),p=H.fromIso[iso(d)];h+='<div class="hd">'+dayN[i]+' '+dm(d)+'<small>'+(p?p.d+' '+p.m:'')+'</small></div>'}
+  ['morning','noon','evening'].forEach(s=>{h+='<div class="sl">'+SL[s]+'</div>';
+    for(let i=0;i<7;i++){const d=addD(WK,i),ds=iso(d),next=iso(addD(d,1));let cell='';
+      EV.filter(e=>(e.d===ds&&e.s===s)||(e.s==='shabbat'&&e.d===ds&&d.getDay()===6&&s==='morning')||(e.s==='shabbat'&&d.getDay()===5&&next===e.d&&s==='evening'))
+        .forEach(e=>cell+='<span class="ev '+e.st+'">'+(e.s==='shabbat'?'שבת · ':'')+(e.st==='x'?'אילוץ: ':'')+e.t+' <small>· '+spName(e.sp)+'</small>'+byTag(e)+'</span>');
+      INQ.filter(q=>q.d===ds&&q.s===s).forEach(q=>cell+='<button type="button" class="ev n" data-q="'+q.id+'">פנייה: '+q.type+' · '+q.g+'</button>');
+      anchorsOn(ds,s).forEach(a=>cell+='<span class="ev '+(a.lv==='hard'?'blk':'a')+'">'+a.t+(a.ev>1?' <small>· שבוע כן שבוע לא</small>':'')+byTag(a)+'</span>');
+      h+='<div>'+cell+'</div>'}});
+  $('cal').innerHTML=h;$('cal').querySelectorAll('[data-q]').forEach(el=>el.onclick=()=>pick(+el.dataset.q))}
+$('wk-prev').onclick=()=>{WK=addD(WK,-7);renderCal()};
+$('wk-next').onclick=()=>{WK=addD(WK,7);renderCal()};
+
+/* adding to the calendar: manual events, community events, one-time constraints, new series */
+const DEF={
+ manual:{t:'חתונת זהב',who:'משפחת ברק (סגרו בטלפון)',d:'09/12/2026',s:'noon',sp:'large',g:80,st:'c',p:2000,
+   hint:'אירוע שנסגר בטלפון או פנים אל פנים, בלי שהמזמין מילא טופס. נכנס ליומן ולגיליון כמו כל אירוע.'},
+ comm:{t:'מסיבת חנוכה קהילתית',d:'09/12/2026',s:'evening',sp:'large',g:150,
+   hint:'אירוע של הקהילה עצמה. תופס את המקום כמו אירוע רגיל, בלי מחיר ובלי מזמין.'},
+ once:{t:'תיקון מזגן באוהל',d:'10/12/2026',s:'morning',sp:'tent',lv:'hard',
+   hint:'משהו שקורה פעם אחת: תיקון, ניקיון יסודי, אירוח של רב, מבחנים. אפשר לחסום או רק לבקש תיאום.'},
+ series:{t:'שיעור הורים וילדים',w:'2',s:'evening',sp:'small',f:'08/12/2026',to:'',ev:'1',lv:'soft',
+   hint:'שיעור או תפילה חדשים שחוזרים כל שבוע או שבוע כן שבוע לא. נכנסים לשגרה הקבועה מהתאריך שבוחרים.'}
+};
+const ADDED=[];let addForce=false;
+const kind=()=>document.querySelector('input[name=ak]:checked').value;
+function dmyIso(v){const m=(v||'').match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)return null;const d=new Date(+m[3],+m[2]-1,+m[1]);
+  return d.getDate()===+m[1]&&d.getMonth()===+m[2]-1?iso(d):null}
+function setKind(k){const D=DEF[k];addForce=false;$('a-warn').innerHTML='';$('a-msg').textContent='';
+  document.querySelectorAll('.addgrid [data-k]').forEach(f=>f.hidden=!f.dataset.k.split(' ').includes(k));
+  $('add-hint').textContent=D.hint;
+  $('a-t').value=D.t;$('a-who').value=D.who||'';$('a-d').value=D.d||'';$('a-s').value=D.s;$('a-sp').value=D.sp;
+  $('a-g').value=D.g||'';$('a-st').value=D.st||'c';$('a-p').value=D.p||'';$('a-lv').value=D.lv||'hard';
+  $('a-w').value=D.w||'0';$('a-f').value=D.f||'';$('a-to').value=D.to||'';$('a-ev').value=D.ev||'1';
+  $('a-s').querySelector('[value=shabbat]').hidden=(k==='series');dayLine()}
+function dayLine(){const k=dmyIso($('a-d').value);$('a-dl').textContent=k?('יום '+dayN[pd(k).getDay()]+' · '+heb(pd(k))):''}
+document.querySelectorAll('.dmy').forEach(inp=>inp.addEventListener('input',()=>{let v=inp.value.replace(/\D/g,'').slice(0,8);
+  if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);inp.value=v;addForce=false;$('a-warn').innerHTML='';
+  if(inp.id==='a-d')dayLine()}));
+document.querySelectorAll('input[name=ak]').forEach(r=>r.onchange=()=>setKind(r.value));
+['a-s','a-sp','a-w','a-lv'].forEach(id=>$(id).addEventListener('change',()=>{addForce=false;$('a-warn').innerHTML=''}));
+$('add-open').onclick=()=>{const b=$('addbox');b.hidden=!b.hidden;if(!b.hidden){setKind(kind());b.scrollIntoView({block:'nearest'})}};
+$('a-cancel').onclick=()=>{$('addbox').hidden=true};
+function renderAdded(){$('added').hidden=!ADDED.length;
+  $('added-list').innerHTML=ADDED.map((x,i)=>'<div class="row"><span class="tag '+x.tag+'">'+x.kl+'</span><span class="t">'+x.desc+'</span><button type="button" data-i="'+i+'" aria-label="הסרה">✕</button></div>').join('');
+  $('added-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=ADDED[+b.dataset.i];
+    const arr=x.arr;arr.splice(arr.indexOf(x.obj),1);ADDED.splice(+b.dataset.i,1);renderAdded();renderCal();refreshInq()})}
+function refreshInq(){const sel=+(document.querySelector('#inqlist [aria-pressed=true]')||{}).dataset?.q||1;pick(sel)}
+$('a-add').onclick=()=>{const k=kind(),me=TEAM.find(x=>x.id===ME).n,t=$('a-t').value.trim(),s=$('a-s').value,sp=$('a-sp').value;
+  const msg=$('a-msg'),warn=$('a-warn');
+  if(!t){msg.textContent='צריך תיאור';return}
+  if(k==='series'){const from=dmyIso($('a-f').value),to=$('a-to').value?dmyIso($('a-to').value):'';
+    if(!from||to===null){msg.textContent='צריך תאריכים בפורמט DD/MM/YYYY';return}
+    const w=+$('a-w').value,lv=$('a-lv').value,ev=+$('a-ev').value;
+    // future confirmed events that the new series would now collide with
+    const hits=[];if(lv==='hard')EV.forEach(e=>{if(e.st==='x'||e.st==='blk')return;const d=pd(e.d);
+      if(e.d>=from&&(!to||e.d<=to)&&d.getDay()===w&&e.s===s&&overlap(e.sp,sp)&&(ev===1||Math.round((d-pd(from))/(7*864e5))%2===0))hits.push(e)});
+    if(hits.length&&!addForce){addForce=true;msg.textContent='';warn.innerHTML='<div class="warnbox">הסדרה תחסום מועדים שכבר יש בהם אירוע: '+hits.map(e=>fmt(pd(e.d))+' · '+e.t).join('; ')+'. האירועים האלה לא יבוטלו, אבל צריך לתאם איתם. ללחוץ שוב כדי להוסיף בכל זאת.</div>';return}
+    const a={w:w,s:s,sp:spArr(sp),t:t,from:from,to:to||null,ev:ev,lv:lv,by:me};ANCH.push(a);
+    ADDED.push({arr:ANCH,obj:a,tag:'t-gray',kl:'סדרה',desc:t+' · כל '+(ev>1?'שבוע שני, ':'')+'יום '+dayN[w]+' ב'+SL[s]+' · '+spName(sp)+' · מ-'+$('a-f').value+(to?' עד '+$('a-to').value:'')+' · '+(lv==='hard'?'חוסם':'דורש תיאום')+' · ✚ '+me});
+    WK=addD(pd(from),-pd(from).getDay())}
+  else{const d=dmyIso($('a-d').value);if(!d){msg.textContent='צריך תאריך בפורמט DD/MM/YYYY';return}
+    const isEv=k!=='once',lv=$('a-lv').value;
+    const clash=hard(d,s,sp).concat(INQ.filter(q=>sameSlot(q.d,q.s,d,s)&&overlap(q.sp,sp)).map(q=>({t:'פנייה פתוחה: '+q.type+' · '+q.name})));
+    if((isEv||lv==='hard')&&clash.length&&!addForce){addForce=true;msg.textContent='';warn.innerHTML='<div class="warnbox">באותו מועד ומקום כבר יש: '+clash.map(e=>e.t).join('; ')+'. ללחוץ שוב כדי להוסיף בכל זאת.</div>';return}
+    let e,kl,tag,desc;
+    if(k==='manual'){const st=$('a-st').value,p=+$('a-p').value||0;
+      e={d:d,s:s,sp:sp,t:t+' · '+($('a-g').value||'?')+' איש',st:st,by:me};kl='ידני';tag=st==='c'?'':'t-warn';
+      desc=t+' · '+$('a-who').value+' · '+fmt(pd(d))+' '+SL[s]+' · '+spName(sp)+(p?' · '+p.toLocaleString('he-IL')+' ₪':'')+' · '+(st==='c'?'נכתב לגיליון':'משוריין')+' · ✚ '+me}
+    else if(k==='comm'){e={d:d,s:s,sp:sp,t:t+' · '+($('a-g').value||'?')+' איש',st:'k',by:me};kl='קהילתי';tag='leg-k';
+      desc=t+' · '+fmt(pd(d))+' '+SL[s]+' · '+spName(sp)+' · ✚ '+me}
+    else{e={d:d,s:s,sp:sp,t:t,st:lv==='hard'?'blk':'x',by:me};kl='אילוץ';tag=lv==='hard'?'leg-blk':'t-gray';
+      desc=t+' · '+fmt(pd(d))+' '+SL[s]+' · '+spName(sp)+' · '+(lv==='hard'?'חוסם':'דורש תיאום')+' · ✚ '+me}
+    EV.push(e);ADDED.push({arr:EV,obj:e,tag:tag,kl:kl,desc:desc});WK=addD(pd(d),-pd(d).getDay())}
+  addForce=false;warn.innerHTML='';msg.textContent='נוסף. הטופס למתעניין כבר מתחשב בזה.';
+  renderCal();renderAdded();refreshInq()};
+function renderList(sel){const L=$('inqlist');L.innerHTML='<h3>פניות פתוחות</h3>';
+  INQ.forEach(q=>{const sf=soft(q.d,q.s,q.sp);const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',q.id===sel);b.dataset.q=q.id;
+    b.innerHTML='<span style="display:flex;justify-content:space-between;gap:8px"><b>'+q.type+' · '+q.name+'</b><span class="tag '+(sf.length?'t-warn':'t-ok')+'">'+(sf.length?'צריך תיאום':'פנוי')+'</span></span><span class="small">'+fmt(pd(q.d))+' · '+heb(pd(q.d))+' · '+SL[q.s]+' · '+q.g+' איש · '+q.age+'</span>';
+    b.onclick=()=>pick(q.id);L.appendChild(b)})}
+function pick(id){renderList(id);const q=INQ.find(x=>x.id===id);const sf=soft(q.d,q.s,q.sp);const hd=hard(q.d,q.s,q.sp);
+  const base=PRICE[q.sp],disc=Math.round(base*(DISC[q.rel]||0)/10)*10,tot=base-disc,dep=Math.round(tot*.2/10)*10;
+  const checks=[];
+  checks.push(hd.length?['t-bad','✕','המקום תפוס: '+hd.map(e=>e.t).join(', ')]:['t-ok','✓',SPACES[q.sp].map(x=>SPN[x]).join(' + ')+' פנוי ב'+SL[q.s]]);
+  sf.forEach(a=>checks.push([a.same?'t-bad':'t-warn','!',a.t+(a.same?' · באותו מקום':' · באותו ערב, במקום אחר')+(a.x?' → אלי מכריע':' → לתאם')]));
+  checks.push(['t-gray','i','תאריך עברי: '+heb(pd(q.d))]);
+  checks.push(['t-gray','i','ניקיון: לא צוין. איציק יזמין אחרי האירוע']);
+  if(q.tour)checks.push(['t-warn','!','ביקשו לראות את המקום → סיור עם איציק']);
+  const msg='שלום '+q.name+', הבקשה ל'+q.type+' ב'+fmt(pd(q.d))+' ('+heb(pd(q.d))+') אושרה.\nמחיר: '+tot.toLocaleString('he-IL')+' ₪. מקדמה לשריון: '+dep.toLocaleString('he-IL')+' ₪.\nלחתימה על המזכר ולתשלום: https://example.org/b/7Q2K\nהמועד שמור עבורכם 72 שעות.\nקהילת אבני החושן';
+  const talk=new Set(['meir']);sf.forEach(a=>{if(a.x)talk.add(a.x)});if(q.tour)talk.add('itzik');
+  $('inqcard').innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>'+q.type+' · '+q.name+'</h3><span class="small" dir="ltr">'+q.phone+'</span></div>'+
+   '<p class="small">'+fmt(pd(q.d))+' · '+SL[q.s]+' מ-'+q.start+' · '+q.g+' איש · '+SPLBL[q.sp]+' · '+q.rel+' · "'+q.notes+'"</p>'+
+   '<div style="display:flex;flex-direction:column;gap:6px">'+checks.map(c=>'<div class="check"><span class="tag '+c[0]+'">'+c[1]+'</span><span>'+c[2]+'</span></div>').join('')+'</div>'+
+   '<div class="price"><span>'+SPLBL[q.sp]+'</span><span>'+base.toLocaleString('he-IL')+' ₪</span>'+(disc?'<span>הנחת '+q.rel+'</span><span>−'+disc.toLocaleString('he-IL')+' ₪</span>':'')+'<span class="tot">מחיר מוצע</span><span class="tot">'+tot.toLocaleString('he-IL')+' ₪</span><span>מקדמה (20%)</span><span>'+dep.toLocaleString('he-IL')+' ₪</span></div>'+
+   '<p class="note">המחיר כאן הוא דוגמה עד שיהיה מחירון, ואחוזי ההנחה מומצאים. מאיר יכול לשנות כל מספר.</p>'+
+   '<div class="actions"><button class="btn sm" type="button" id="b-ok">אישור ושליחת קישור</button><button class="btn ghost sm" type="button" id="b-talk">פתיחת דיון</button><button class="btn ghost sm" type="button" id="b-tour">סיור עם איציק</button><button class="btn ghost sm" type="button">להציע מועד אחר</button></div>'+
+   '<div id="b-out"></div>';
+  $('b-ok').onclick=()=>{$('b-out').innerHTML='<p class="lbl">ההודעה שתישלח בוואטסאפ:</p><div class="wa">'+msg+'</div><p class="note">אחרי החתימה ותשלום המקדמה האירוע עובר ל"מאושר" ונכתבת שורה בגיליון האירועים. איציק מקבל אותו לרשימת ההכנות.</p>'};
+  $('b-talk').onclick=()=>{$('b-out').innerHTML='<p class="lbl">שרשור דיון על הפנייה, עם:</p><div class="chips">'+TEAM.map(t=>'<label><input type="checkbox"'+(talk.has(t.id)?' checked':'')+'>'+t.n+'</label>').join('')+'</div><p class="note">כל מי שמסומן מקבל התראה, וההחלטה נשמרת בפנייה.</p>'};
+  $('b-tour').onclick=()=>{$('b-out').innerHTML='<p class="note">איציק מקבל משימה: לתאם סיור עם '+q.name+' ('+q.phone+') ולהציע להם מועדים.</p>'};
+}
+function waMsg(){const n=$('s-name').value.trim();$('s-msg').textContent='שלום'+(n?' '+n:'')+', זה הקישור לבקשת אירוע בקהילת אבני החושן. ממלאים בשתי דקות, ואנחנו חוזרים אליכם:\nhttps://example.org/hall'}
+$('s-name').addEventListener('input',waMsg);waMsg();
+$('s-copy').onclick=()=>{const t=$('s-msg').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('s-copied').textContent='הועתק').catch(()=>{const r=document.createRange();r.selectNodeContents($('s-msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('s-copied').textContent='הטקסט מסומן, אפשר להעתיק'})};
+$('team').innerHTML=TEAM.map(t=>'<div class="box">'+av(t)+'<b>'+t.n+'</b><span class="small">'+t.r+'</span></div>').join('');
+renderStaffHead();renderCal();renderList(1);pick(1);
+
+const tabs=[['tab-c','view-c'],['tab-s','view-s']];
+tabs.forEach(([t])=>$(t).onclick=()=>tabs.forEach(([t2,v2])=>{const on=t2===t;$(t2).setAttribute('aria-selected',on);$(v2).hidden=!on}));
+// URL options for screenshots and links: ?view=staff&me=eli&add=series&demo=taken|ok
+const Q=new URLSearchParams(location.search);
+if(Q.get('theme'))document.documentElement.dataset.theme=Q.get('theme');
+if(Q.get('view')==='staff')$('tab-s').click();
+if(Q.get('me')&&TASKS[Q.get('me')]){ME=Q.get('me');renderStaffHead()}
+if(Q.get('add')&&DEF[Q.get('add')]){document.querySelector('input[name=ak][value='+Q.get('add')+']').checked=true;$('addbox').hidden=false;setKind(Q.get('add'))}
+if(Q.get('demo')==='ok'){setDate('2026-12-07');$('f-slot').value='evening';$('f-start').value='19:30'}
+if(Q.get('demo'))$('cform').requestSubmit();
+if(Q.get('seed')){['series','once','manual','comm'].forEach(k=>{document.querySelector('input[name=ak][value='+k+']').checked=true;setKind(k);
+    $('a-add').click();if(addForce)$('a-add').click()});$('addbox').hidden=true;$('a-msg').textContent='';WK=new Date(2026,11,6);renderCal();
+  if(Q.get('add')){$('addbox').hidden=false;document.querySelector('input[name=ak][value='+Q.get('add')+']').checked=true;setKind(Q.get('add'))}}
+// ?shot=<part>: keep only that part of the page (used to make the images for the proposal PDF)
+const SHOTS={phone:['.phone'],staffhead:['.appbar','.appbar + .box','.kpis'],cal:['.calbar','.legend','#addbox','.tablewrap','#added'],
+  inq:['.staff'],wa:['#s-msg'],flow:['pre.mermaid'],team:['#team']};
+if(SHOTS[Q.get('shot')])window.addEventListener('load',function go(){
+  if(Q.get('shot')==='flow'&&document.body.dataset.flow!=='ready'&&document.body.dataset.flow!=='failed'){setTimeout(go,100);return}
+  const w=document.createElement('div');w.className='wrap';w.style.gap='12px';
+  SHOTS[Q.get('shot')].map(sel=>{const el=document.querySelector(sel);return el&&sel==='#s-msg'?el.closest('.box'):el}).forEach(el=>{if(el&&!el.hidden)w.appendChild(el)});
+  document.body.replaceChildren(w);document.body.style.paddingBlock='14px';
+  document.body.dataset.h=Math.ceil(w.getBoundingClientRect().height+28)});
+})();
+</script>
+<script>
+// flowchart: render with mermaid unless the host already did
+(function(){if(window.mermaid||!document.querySelector('pre.mermaid'))return;
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+  sc.onload=()=>{mermaid.initialize({startOnLoad:false,theme:dark?'dark':'neutral',flowchart:{htmlLabels:true}});mermaid.run({querySelector:'pre.mermaid'}).then(()=>document.body.dataset.flow='ready')};
+  sc.onerror=()=>document.body.dataset.flow='failed';document.head.appendChild(sc)})();
+</script>
